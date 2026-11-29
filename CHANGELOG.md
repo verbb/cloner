@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Fixed cloning image transforms.
+- Fixed a high-severity missing authorization vulnerability.
+- Fixed a moderate-severity CSRF vulnerability.
+
 ## 2.0.5 - 2025-07-18
 
 ### Changed
