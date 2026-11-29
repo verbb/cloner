@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Fixed a high-severity missing authorization vulnerability.
+- Fixed a moderate-severity CSRF vulnerability.
+
 ## 1.2.2 - 2020-11-19
 
 ### Fixed

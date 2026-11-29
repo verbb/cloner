@@ -13,13 +13,26 @@ class CloneController extends Controller
     // Public Methods
     // =========================================================================
 
+    public function beforeAction($action): bool
+    {
+        if (!parent::beforeAction($action)) {
+            return false;
+        }
+
+        $this->requireCpRequest();
+        $this->requirePostRequest();
+        $this->requireAdmin();
+
+        return true;
+    }
+
     public function actionEntryType(): Response
     {
         $request = Craft::$app->getRequest();
 
-        $id = $request->getParam('id');
-        $name = $request->getParam('name');
-        $handle = $request->getParam('handle');
+        $id = (int)$request->getRequiredBodyParam('id');
+        $name = $request->getRequiredBodyParam('name');
+        $handle = $request->getRequiredBodyParam('handle');
 
         $oldEntryType = Craft::$app->getSections()->getEntryTypeById($id);
 
@@ -42,9 +55,9 @@ class CloneController extends Controller
     {
         $request = Craft::$app->getRequest();
 
-        $id = $request->getParam('id');
-        $name = $request->getParam('name');
-        $handle = $request->getParam('handle');
+        $id = (int)$request->getRequiredBodyParam('id');
+        $name = $request->getRequiredBodyParam('name');
+        $handle = $request->getRequiredBodyParam('handle');
 
         $oldSection = Craft::$app->getSections()->getSectionById($id);
 
@@ -104,9 +117,9 @@ class CloneController extends Controller
     {
         $request = Craft::$app->getRequest();
 
-        $id = $request->getParam('id');
-        $name = $request->getParam('name');
-        $handle = $request->getParam('handle');
+        $id = (int)$request->getRequiredBodyParam('id');
+        $name = $request->getRequiredBodyParam('name');
+        $handle = $request->getRequiredBodyParam('handle');
 
         $oldVolume = Craft::$app->getVolumes()->getVolumeById($id);
 
@@ -129,9 +142,9 @@ class CloneController extends Controller
     {
         $request = Craft::$app->getRequest();
 
-        $id = $request->getParam('id');
-        $name = $request->getParam('name');
-        $handle = $request->getParam('handle');
+        $id = $request->getRequiredBodyParam('id');
+        $name = $request->getRequiredBodyParam('name');
+        $handle = $request->getRequiredBodyParam('handle');
 
         // NOTE: the ID will be the handle, because that's how the URL is setup for transforms
         $oldTransform = Craft::$app->getAssetTransforms()->getTransformByHandle($id);
@@ -155,9 +168,9 @@ class CloneController extends Controller
     {
         $request = Craft::$app->getRequest();
 
-        $id = $request->getParam('id');
-        $name = $request->getParam('name');
-        $handle = $request->getParam('handle');
+        $id = (int)$request->getRequiredBodyParam('id');
+        $name = $request->getRequiredBodyParam('name');
+        $handle = $request->getRequiredBodyParam('handle');
 
         $oldCategoryGroup = Craft::$app->getCategories()->getGroupById($id);
 
@@ -180,9 +193,9 @@ class CloneController extends Controller
     {
         $request = Craft::$app->getRequest();
 
-        $id = $request->getParam('id');
-        $name = $request->getParam('name');
-        $handle = $request->getParam('handle');
+        $id = (int)$request->getRequiredBodyParam('id');
+        $name = $request->getRequiredBodyParam('name');
+        $handle = $request->getRequiredBodyParam('handle');
 
         $oldTagGroup = Craft::$app->getTags()->getTagGroupById($id);
 
@@ -205,9 +218,9 @@ class CloneController extends Controller
     {
         $request = Craft::$app->getRequest();
 
-        $id = $request->getParam('id');
-        $name = $request->getParam('name');
-        $handle = $request->getParam('handle');
+        $id = (int)$request->getRequiredBodyParam('id');
+        $name = $request->getRequiredBodyParam('name');
+        $handle = $request->getRequiredBodyParam('handle');
 
         $oldGlobalSet = Craft::$app->getGlobals()->getSetById($id);
 
@@ -230,9 +243,9 @@ class CloneController extends Controller
     {
         $request = Craft::$app->getRequest();
 
-        $id = $request->getParam('id');
-        $name = $request->getParam('name');
-        $handle = $request->getParam('handle');
+        $id = (int)$request->getRequiredBodyParam('id');
+        $name = $request->getRequiredBodyParam('name');
+        $handle = $request->getRequiredBodyParam('handle');
 
         $oldUserGroup = Craft::$app->getUserGroups()->getGroupById($id);
 
@@ -257,9 +270,9 @@ class CloneController extends Controller
     {
         $request = Craft::$app->getRequest();
 
-        $id = $request->getParam('id');
-        $name = $request->getParam('name');
-        $handle = $request->getParam('handle');
+        $id = (int)$request->getRequiredBodyParam('id');
+        $name = $request->getRequiredBodyParam('name');
+        $handle = $request->getRequiredBodyParam('handle');
 
         $oldSite = Craft::$app->getSites()->getSiteById($id);
 
