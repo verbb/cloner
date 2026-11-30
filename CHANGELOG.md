@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.0.6 - 2026-11-30
 
 ### Fixed
 - Fixed cloning image transforms.
