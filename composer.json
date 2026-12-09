@@ -40,5 +40,8 @@
         "handle": "cloner",
         "changelogUrl": "https://raw.githubusercontent.com/verbb/cloner/craft-5/CHANGELOG.md",
         "class": "verbb\\cloner\\Cloner"
+    },
+    "config": {
+        "sort-packages": true
     }
 }
